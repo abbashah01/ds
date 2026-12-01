@@ -1,0 +1,87 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Shopping {
+private:
+    static const int SIZE = 10;
+
+    struct Order {
+        int id;
+        string customerName;
+        string productName;
+        bool occupied;
+    };
+
+    Order table[SIZE];
+
+public:
+    Shopping() {
+        for (int i = 0; i < SIZE; i++) {
+            table[i].occupied = false;
+        }
+    }
+
+    int hashFunction(int id) {
+        return id % SIZE;
+    }
+
+    void insert(int id, string customer, string product) {
+        int index = hashFunction(id);
+        int start = index;
+
+        while (table[index].occupied) {
+            index = (index + 1) % SIZE;
+
+            if (index == start) {
+                cout << "Hash Table is Full!" << endl;
+                return;
+            }
+        }
+
+        table[index].id = id;
+        table[index].customerName = customer;
+        table[index].productName = product;
+        table[index].occupied = true;
+
+        cout << "Order inserted at index "
+             << index << endl;
+    }
+
+    void display() {
+        cout << "\n--- SHOPPING ORDER HASH TABLE ---\n";
+        cout << "Index\tOrder ID\tCustomer Name\tProduct\n";
+
+        for (int i = 0; i < SIZE; i++) {
+            cout << i << "\t";
+
+            if (table[i].occupied) {
+                cout << table[i].id << "\t\t"
+                     << table[i].customerName << "\t\t"
+                     << table[i].productName;
+            } else {
+                cout << "EMPTY";
+            }
+
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    Shopping s;
+
+    s.insert(501, "Ali", "Laptop");
+    s.insert(511, "Ahmed", "Mobile");
+    s.insert(521, "Sara", "Headphones");
+    s.insert(506, "Bilal", "Keyboard");
+    s.insert(516, "Ayesha", "Mouse");
+    s.insert(526, "Hassan", "Monitor");
+    s.insert(508, "Fatima", "Printer");
+    s.insert(518, "Usman", "Tablet");
+
+    s.display();
+
+    return 0;
+}
