@@ -1,0 +1,86 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class University {
+private:
+    static const int SIZE = 10;
+
+    struct Registration {
+        int id;
+        string studentName;
+        string courseCode;
+        bool occupied;
+    };
+
+    Registration table[SIZE];
+
+public:
+    University() {
+        for (int i = 0; i < SIZE; i++) {
+            table[i].occupied = false;
+        }
+    }
+
+    int hashFunction(int id) {
+        return id % SIZE;
+    }
+
+    void insert(int id, string name, string course) {
+        int index = hashFunction(id);
+        int start = index;
+
+        while (table[index].occupied) {
+            index = (index + 1) % SIZE;
+
+            if (index == start) {
+                cout << "Hash Table is Full!" << endl;
+                return;
+            }
+        }
+
+        table[index].id = id;
+        table[index].studentName = name;
+        table[index].courseCode = course;
+        table[index].occupied = true;
+
+        cout << "Registration inserted at index "
+             << index << endl;
+    }
+
+    void display() {
+        cout << "\n--- UNIVERSITY REGISTRATION HASH TABLE ---\n";
+        cout << "Index\tReg ID\t\tStudent Name\tCourse\n";
+
+        for (int i = 0; i < SIZE; i++) {
+            cout << i << "\t";
+
+            if (table[i].occupied) {
+                cout << table[i].id << "\t\t"
+                     << table[i].studentName << "\t\t"
+                     << table[i].courseCode;
+            } else {
+                cout << "EMPTY";
+            }
+
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    University u;
+
+    u.insert(401, "Usman", "CS101");
+    u.insert(411, "Fatima", "AI201");
+    u.insert(421, "Hamza", "SE301");
+    u.insert(406, "Zain", "CS102");
+    u.insert(416, "Maryam", "AI202");
+    u.insert(426, "Hassan", "SE302");
+    u.insert(408, "Ayesha", "CS103");
+
+    u.display();
+
+    return 0;
+}
