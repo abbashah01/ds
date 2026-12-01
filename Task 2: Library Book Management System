@@ -1,0 +1,85 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Library {
+private:
+    static const int SIZE = 10;
+
+    struct Book {
+        int id;
+        string title;
+        string author;
+        bool occupied;
+    };
+
+    Book table[SIZE];
+
+public:
+    Library() {
+        for (int i = 0; i < SIZE; i++) {
+            table[i].occupied = false;
+        }
+    }
+
+    int hashFunction(int id) {
+        return id % SIZE;
+    }
+
+    void insert(int id, string title, string author) {
+        int index = hashFunction(id);
+        int start = index;
+
+        while (table[index].occupied) {
+            index = (index + 1) % SIZE;
+
+            if (index == start) {
+                cout << "Hash Table is Full!" << endl;
+                return;
+            }
+        }
+
+        table[index].id = id;
+        table[index].title = title;
+        table[index].author = author;
+        table[index].occupied = true;
+
+        cout << "Book inserted at index "
+             << index << endl;
+    }
+
+    void display() {
+        cout << "\n--- LIBRARY BOOK HASH TABLE ---\n";
+        cout << "Index\tBook ID\t\tBook Title\t\tAuthor\n";
+
+        for (int i = 0; i < SIZE; i++) {
+            cout << i << "\t";
+
+            if (table[i].occupied) {
+                cout << table[i].id << "\t\t"
+                     << table[i].title << "\t\t"
+                     << table[i].author;
+            } else {
+                cout << "EMPTY";
+            }
+
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    Library l;
+
+    l.insert(301, "Data Structures", "Mark Allen");
+    l.insert(311, "C++ Programming", "Bjarne");
+    l.insert(321, "Database Systems", "Elmasri");
+    l.insert(305, "Computer Networks", "Tanenbaum");
+    l.insert(315, "Operating Systems", "Galvin");
+    l.insert(308, "Artificial Intelligence", "Russell");
+
+    l.display();
+
+    return 0;
+}
